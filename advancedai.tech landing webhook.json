@@ -1,14 +1,15 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "c2b5ee0b-7501-4f52-948b-8ba206e06dab",
+    "versionId": "ffc755c9-d202-4e3e-a61d-07f60a4bf1c1",
     "workflowId": "WlzzgXW1SzLYjAmf",
     "nodes": [
       {
         "parameters": {
           "httpMethod": "POST",
           "path": "c5262e87-16bd-48a2-8578-4e2728b2b6e7",
-          "options": {}
+          "options": {},
+          "responseMode": "responseNode"
         },
         "type": "n8n-nodes-base.webhook",
         "typeVersion": 2.2,
@@ -23,7 +24,7 @@
       {
         "parameters": {
           "chatId": "5076593768",
-          "text": "=Advancedai.tech Contact Form\n---------------------------------\nSomeone's contacted you! \n\nContacted Time Date:\n{{ $json.body.submitted_at }}\n\nName: {{ $json.body.name }}\n\nEmail Address:\n{{ $json.body.email }}\n\nCompany:\n{{ $json.body.company }}\n\nPhone: {{ $json.body.phone }}\n\nWhat they would like to automate?\n\n{{ $json.body.automation_interest }}\n",
+          "text": "={{ ['🔔 New lead from advancedai.tech', '', 'Name: ' + ($json.body.name || '—'), 'Email: ' + ($json.body.email || '—'), $json.body.phone ? 'Phone: ' + $json.body.phone : null, 'Company: ' + ($json.body.company || '—'), $json.body.industry ? 'Industry: ' + $json.body.industry : null, $json.body.problem ? 'Problem: ' + $json.body.problem : null, $json.body.topic ? 'Topic: ' + $json.body.topic : null, $json.body.tools ? 'Tools: ' + $json.body.tools : null, '', 'Details: ' + ($json.body.detail || $json.body.automation_interest || '—'), '', 'Source: ' + ($json.body.source || 'advancedai.tech'), 'Submitted: ' + ($json.body.submitted_at || $now.toISO())].filter(l => l !== null).join('\\n').slice(0, 4000) }}",
           "additionalFields": {
             "appendAttribution": false
           }
@@ -35,13 +36,51 @@
           0
         ],
         "id": "461eaa80-686b-405a-a2b3-bb315fd1d184",
-        "name": "Send a text message",
+        "name": "Send Telegram",
         "webhookId": "83ecc995-398d-44ce-a41c-e2f635eff384",
         "credentials": {
           "telegramApi": {
             "id": "GrHxwuhk9SECQo8h",
             "name": "NanoRob3"
           }
+        },
+        "onError": "continueErrorOutput",
+        "retryOnFail": true,
+        "maxTries": 2,
+        "waitBetweenTries": 1000
+      },
+      {
+        "id": "46d2b52a-321a-41e1-bd74-528b9938b52f",
+        "name": "Respond OK",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          448,
+          -96
+        ],
+        "parameters": {
+          "options": {
+            "responseCode": 200
+          },
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ success: true }) }}"
+        }
+      },
+      {
+        "id": "ef218e0d-cd68-4851-8683-365834d5c105",
+        "name": "Respond Telegram Failed",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          448,
+          96
+        ],
+        "parameters": {
+          "options": {
+            "responseCode": 502
+          },
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ success: false, error: 'telegram_failed' }) }}"
         }
       }
     ],
@@ -50,7 +89,25 @@
         "main": [
           [
             {
-              "node": "Send a text message",
+              "node": "Send Telegram",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Telegram": {
+        "main": [
+          [
+            {
+              "node": "Respond OK",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond Telegram Failed",
               "type": "main",
               "index": 0
             }
@@ -59,20 +116,38 @@
       }
     },
     "nodeGroups": [],
-    "authors": "Robert Lord",
-    "name": "Production Version 1",
-    "description": "Webhook ingests contact form from advancedai.tech and sends a telegram message with the contents.",
-    "autosaved": true,
-    "createdAt": "2026-10-21T14:54:20.147Z",
-    "updatedAt": "2026-10-21T14:55:18.000Z"
+    "authors": "Robert Lord (via MCP)",
+    "name": "Reply after Telegram sends; full assessment fields",
+    "description": "Webhook now answers via Respond to Webhook: 200 only after Telegram sends, 502 if Telegram fails, so the site can fall back to sending Telegram directly. Message includes all assessment fields. Telegram retries once. Error workflow set to 'advancedai.tech landing webhook - ef'.",
+    "autosaved": false,
+    "createdAt": "2026-12-17T17:51:14.341Z",
+    "updatedAt": "2026-12-17T17:51:14.341Z"
   },
-  "activeVersionId": "c2b5ee0b-7501-4f52-948b-8ba206e06dab",
+  "activeVersionId": "ffc755c9-d202-4e3e-a61d-07f60a4bf1c1",
   "connections": {
     "Webhook": {
       "main": [
         [
           {
-            "node": "Send a text message",
+            "node": "Send Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Telegram Failed",
             "type": "main",
             "index": 0
           }
@@ -84,7 +159,9 @@
   "id": "WlzzgXW1SzLYjAmf",
   "isArchived": false,
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
   },
   "name": "advancedai.tech landing webhook",
   "nodeGroups": [],
@@ -93,7 +170,8 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "c5262e87-16bd-48a2-8578-4e2728b2b6e7",
-        "options": {}
+        "options": {},
+        "responseMode": "responseNode"
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
@@ -108,7 +186,7 @@
     {
       "parameters": {
         "chatId": "5076593768",
-        "text": "=Advancedai.tech Contact Form\n---------------------------------\nSomeone's contacted you! \n\nContacted Time Date:\n{{ $json.body.submitted_at }}\n\nName: {{ $json.body.name }}\n\nEmail Address:\n{{ $json.body.email }}\n\nCompany:\n{{ $json.body.company }}\n\nPhone: {{ $json.body.phone }}\n\nWhat they would like to automate?\n\n{{ $json.body.automation_interest }}\n",
+        "text": "={{ ['🔔 New lead from advancedai.tech', '', 'Name: ' + ($json.body.name || '—'), 'Email: ' + ($json.body.email || '—'), $json.body.phone ? 'Phone: ' + $json.body.phone : null, 'Company: ' + ($json.body.company || '—'), $json.body.industry ? 'Industry: ' + $json.body.industry : null, $json.body.problem ? 'Problem: ' + $json.body.problem : null, $json.body.topic ? 'Topic: ' + $json.body.topic : null, $json.body.tools ? 'Tools: ' + $json.body.tools : null, '', 'Details: ' + ($json.body.detail || $json.body.automation_interest || '—'), '', 'Source: ' + ($json.body.source || 'advancedai.tech'), 'Submitted: ' + ($json.body.submitted_at || $now.toISO())].filter(l => l !== null).join('\\n').slice(0, 4000) }}",
         "additionalFields": {
           "appendAttribution": false
         }
@@ -120,13 +198,51 @@
         0
       ],
       "id": "461eaa80-686b-405a-a2b3-bb315fd1d184",
-      "name": "Send a text message",
+      "name": "Send Telegram",
       "webhookId": "83ecc995-398d-44ce-a41c-e2f635eff384",
       "credentials": {
         "telegramApi": {
           "id": "GrHxwuhk9SECQo8h",
           "name": "NanoRob3"
         }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "46d2b52a-321a-41e1-bd74-528b9938b52f",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        -96
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true }) }}"
+      }
+    },
+    {
+      "id": "ef218e0d-cd68-4851-8683-365834d5c105",
+      "name": "Respond Telegram Failed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 502
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: false, error: 'telegram_failed' }) }}"
       }
     }
   ],
@@ -175,7 +291,10 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "errorWorkflow": "cUIVuYoDkCv6nCUY",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
   },
   "shared": [
     {
@@ -189,6 +308,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-10-22T01:53:14.267Z",
-  "versionId": "c2b5ee0b-7501-4f52-948b-8ba206e06dab"
+  "updatedAt": "2026-12-17T17:51:14.338Z",
+  "versionId": "ffc755c9-d202-4e3e-a61d-07f60a4bf1c1"
 }
