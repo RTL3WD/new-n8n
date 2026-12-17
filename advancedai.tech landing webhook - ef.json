@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "404f3dfc-e974-42ca-8391-f13cebc9b9fc",
+    "versionId": "b3cb1d73-64d0-4992-be12-b5bba6db174d",
     "workflowId": "cUIVuYoDkCv6nCUY",
     "nodes": [
       {
@@ -18,8 +18,10 @@
       {
         "parameters": {
           "chatId": "5076593768",
-          "text": "={{ $('Error Trigger').item }}",
-          "additionalFields": {}
+          "text": "={{ ['⚠️ n8n workflow failed', '', 'Workflow: ' + ($json.workflow?.name || 'unknown'), 'Node: ' + ($json.execution?.lastNodeExecuted || 'unknown'), 'Error: ' + ($json.execution?.error?.message || 'unknown'), $json.execution?.url ? 'Execution: ' + $json.execution.url : ''].join('\\n').slice(0, 4000) }}",
+          "additionalFields": {
+            "appendAttribution": false
+          }
         },
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
@@ -52,14 +54,14 @@
       }
     },
     "nodeGroups": [],
-    "authors": "Robert Lord",
-    "name": "Version 1",
-    "description": "advancedai.tech landing webhook error workflow telegram notification.",
-    "autosaved": true,
-    "createdAt": "2026-10-21T17:00:22.341Z",
-    "updatedAt": "2026-10-21T17:00:49.000Z"
+    "authors": "Robert Lord (via MCP)",
+    "name": "Readable error alert",
+    "description": "Updated nodes: Send a text message",
+    "autosaved": false,
+    "createdAt": "2026-12-17T17:51:18.437Z",
+    "updatedAt": "2026-12-17T17:51:18.437Z"
   },
-  "activeVersionId": "404f3dfc-e974-42ca-8391-f13cebc9b9fc",
+  "activeVersionId": "b3cb1d73-64d0-4992-be12-b5bba6db174d",
   "connections": {
     "Error Trigger": {
       "main": [
@@ -77,7 +79,9 @@
   "id": "cUIVuYoDkCv6nCUY",
   "isArchived": false,
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
   },
   "name": "advancedai.tech landing webhook - ef",
   "nodeGroups": [],
@@ -96,8 +100,10 @@
     {
       "parameters": {
         "chatId": "5076593768",
-        "text": "={{ $('Error Trigger').item }}",
-        "additionalFields": {}
+        "text": "={{ ['⚠️ n8n workflow failed', '', 'Workflow: ' + ($json.workflow?.name || 'unknown'), 'Node: ' + ($json.execution?.lastNodeExecuted || 'unknown'), 'Error: ' + ($json.execution?.error?.message || 'unknown'), $json.execution?.url ? 'Execution: ' + $json.execution.url : ''].join('\\n').slice(0, 4000) }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -134,6 +140,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-10-21T17:00:30.914Z",
-  "versionId": "404f3dfc-e974-42ca-8391-f13cebc9b9fc"
+  "updatedAt": "2026-12-17T17:51:18.436Z",
+  "versionId": "b3cb1d73-64d0-4992-be12-b5bba6db174d"
 }
