@@ -1,0 +1,284 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Domains In": {
+      "main": [
+        [
+          {
+            "node": "List Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Domains": {
+      "main": [
+        [
+          {
+            "node": "Fetch Home Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Home Page": {
+      "main": [
+        [
+          {
+            "node": "Pick Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Pages": {
+      "main": [
+        [
+          {
+            "node": "Fetch Detail Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Detail Pages": {
+      "main": [
+        [
+          {
+            "node": "Summarize Sites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Sites": {
+      "main": [
+        [
+          {
+            "node": "People Detail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-27T18:12:17.972Z",
+  "id": "Rtcc4oSgvJZS0Ugj",
+  "isArchived": false,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "name": "Lead Site Verifier",
+  "nodeGroups": [
+    {
+      "id": "9874eebd-4191-4542-adae-2a31b594a346",
+      "name": "Fetch company pages",
+      "nodeIds": [
+        "650be55d-7169-4cb7-a10c-da805f712d14",
+        "88beba0d-80ca-4f9d-ba58-88a71ab6a41a",
+        "7f80e364-9a3e-451a-8659-02971af88a6f",
+        "ee6c114d-48d7-4401-8131-a147b16f1867"
+      ],
+      "description": "Loads each home page, then its about, team and contact pages"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "5b219b7e-7e81-4c57-aa29-e0fed7cc17a7",
+      "name": "Domains In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-site-verifier",
+        "authentication": "none",
+        "responseMode": "onReceived"
+      },
+      "webhookId": "90cc2693-bd61-4412-887a-a634df704732"
+    },
+    {
+      "id": "650be55d-7169-4cb7-a10c-da805f712d14",
+      "name": "List Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        128
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn (b.domains || []).map(d => ({ json: { domain: d, url: 'https://' + d + '/' } }));"
+      }
+    },
+    {
+      "id": "88beba0d-80ca-4f9d-ba58-88a71ab6a41a",
+      "name": "Fetch Home Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        128
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (compatible; LeadSiteVerifier/1.0)"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 500
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7f80e364-9a3e-451a-8659-02971af88a6f",
+      "name": "Pick Pages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        128
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const src = $('List Domains').all();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const d = src[i].json.domain;\n  const html = String(it.json.data || '');\n  if (html.length < 300 || Number(it.json.statusCode) >= 400) {\n    ['', 'about', 'contact'].forEach(p => out.push({ json: { domain: d, url: 'https://www.' + d.replace(/^www[.]/, '') + '/' + p } }));\n    return;\n  }\n  const found = {};\n  const re = /<a[^>]+href=[\"']([^\"'#]+)[\"'][^>]*>([^]*?)<[/]a>/gi;\n  let m;\n  while ((m = re.exec(html))) {\n    let h = m[1].trim();\n    if (/^(mailto|tel|javascript|data):/i.test(h)) continue;\n    if (h.startsWith('//')) h = 'https:' + h;\n    if (/^https?:/i.test(h)) { if (!h.split('/')[2] || !h.split('/')[2].endsWith(d.replace(/^www[.]/, ''))) continue; }\n    else h = 'https://' + d + '/' + h.replace(/^[.]?[/]+/, '');\n    if (/[.](pdf|jpg|png|zip)$/i.test(h)) continue;\n    const t = (h.split('/').slice(3).join('/') + ' ' + m[2].replace(/<[^>]*>/g, ' ')).toLowerCase();\n    if (t.length > 160) continue;\n    const kind = /leadership|our-team|our team|meet the team|meet-the|management|founder|[/ -]team|^team|people|staff/.test(t) ? 'team' : /contact|get in touch|locations/.test(t) ? 'contact' : /about|our-story|our story|who-we-are|company/.test(t) ? 'about' : '';\n    if (kind && !found[kind]) found[kind] = h;\n  }\n  if (!found.about) found.about = 'https://' + d + '/about';\n  if (!found.contact) found.contact = 'https://' + d + '/contact';\n  Object.values(found).forEach(u => out.push({ json: { domain: d, url: u } }));\n});\nreturn out;"
+      }
+    },
+    {
+      "id": "ee6c114d-48d7-4401-8131-a147b16f1867",
+      "name": "Fetch Detail Pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        944,
+        128
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (compatible; LeadSiteVerifier/1.0)"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 500
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "499df2fc-9c53-42a1-b62a-b51053a034c2",
+      "name": "Summarize Sites",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const domains = $('List Domains').all();\nconst homes = $('Fetch Home Page').all();\nconst meta = $('Pick Pages').all();\nconst pages = $input.all();\nconst dec = s => s.replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;|&#x27;/g, \"'\").replace(/&nbsp;|&#160;/g, ' ').replace(/&quot;/g, '\"').replace(/&copy;|&#169;/g, '©').replace(/&#8211;|&ndash;/g, '-').replace(/&reg;/g, '');\nconst strip = h => dec(h.replace(/<script[^]*?<[/]script>/gi, ' ').replace(/<style[^]*?<[/]style>/gi, ' ').replace(/<svg[^]*?<[/]svg>/gi, ' ').replace(/<[^>]+>/g, ' | ')).replace(/[ \\n\\r\\t]+/g, ' ').replace(/( *[|] *)+/g, ' | ');\nconst uniq = a => [...new Set(a)];\nreturn domains.map((x, i) => {\n  const d = x.json.domain;\n  const list = [{ url: x.json.url, r: homes[i] ? homes[i].json : {} }];\n  meta.forEach((m, k) => { if (m.json.domain === d) list.push({ url: m.json.url, r: pages[k] ? pages[k].json : {} }); });\n  const ok = list.filter(p => String(p.r.data || '').length > 300 && Number(p.r.statusCode) < 400);\n  const htmls = ok.map(p => String(p.r.data));\n  const all = htmls.join(' ');\n  const g = (re) => { const m = all.match(re); return m ? dec(m[1]).trim().slice(0, 160) : ''; };\n  const texts = htmls.map(strip);\n  const text = texts.join(' || ');\n  const grab = (re, before, after, max) => { const o = []; let m; let last = -999; const r = new RegExp(re.source, 'g' + re.flags.replace('g', '')); while ((m = r.exec(text)) && o.length < max) { if (m.index - last < after) continue; last = m.index; o.push(text.slice(Math.max(0, m.index - before), m.index + after).trim()); } return uniq(o); };\n  const ld = uniq((all.match(/\"(legalName|streetAddress|addressLocality|addressRegion|addressCountry|founder)\" *: *(\"[^\"]{1,90}\"|[{][^}]{1,140}[}])/g) || [])).slice(0, 10);\n  return { json: {\n    d, st: list.map(p => p.r.statusCode || 'ERR').join(','),\n    title: g(/<title[^>]*>([^<]*)</i), site: g(/property=[\"']og:site_name[\"'][^>]*content=[\"']([^\"']*)/i) || g(/content=[\"']([^\"']*)[\"'][^>]*property=[\"']og:site_name/i),\n    desc: g(/name=[\"']description[\"'][^>]*content=\"([^\"]*)/i), ld,\n    emails: uniq((all.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,6}/g) || []).map(e => e.toLowerCase()).filter(e => !/[.](png|jpg|jpeg|gif|webp|svg|js|css)$|sentry|example|wixpress|domain[.]com/.test(e))).slice(0, 7),\n    phones: uniq((text.match(/[(]?[2-9][0-9]{2}[)]?[ .-]{1,2}[0-9]{3}[ .-][0-9]{4}/g) || []).concat((all.match(/tel:[+0-9() .-]{10,18}/g) || [])).map(p => p.replace(/[^0-9]/g, '').slice(-10))).slice(0, 6),\n    addr: grab(/[A-Z][A-Za-z .]{2,25},? *[|]? *(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]),? *[|]? *[0-9]{5}/, 45, 60, 3),\n    people: grab(/(Co-?Founder|Founder|CEO|Chief Executive|Owner|President|Managing Director|Principal|Executive Director|Chancellor)/, 60, 55, 7),\n    copy: grab(/©|Copyright/, 0, 80, 2)\n  } };\n});"
+      }
+    },
+    {
+      "id": "87053af2-483f-4be9-baeb-57d90f195d50",
+      "name": "People Detail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const meta = $('Pick Pages').all();\nconst pages = $('Fetch Detail Pages').all();\nconst homes = $('Fetch Home Page').all();\nconst strip = h => h.replace(/<script[^]*?<[/]script>/gi, ' ').replace(/<style[^]*?<[/]style>/gi, ' ').replace(/<svg[^]*?<[/]svg>/gi, ' ').replace(/<[^>]+>/g, ' | ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/[ \\n\\r\\t]+/g, ' ').replace(/( *[|] *)+/g, ' | ');\nreturn $('List Domains').all().map((x, i) => {\n  const d = x.json.domain;\n  const parts = [];\n  meta.forEach((m, k) => { if (m.json.domain === d && pages[k]) parts.push([m.json.url, strip(String(pages[k].json.data || ''))]); });\n  parts.push(['home', strip(String((homes[i] && homes[i].json.data) || ''))]);\n  const seen = new Set();\n  const people = [];\n  for (const [u, t] of parts) {\n    const re = /(Founder|founder|CEO|Chief Executive|Owner |President|Managing Director|Chief Technology|Headquarter|headquarter)/g;\n    let m; let last = -999; let n = 0;\n    while ((m = re.exec(t)) && n < 14) {\n      if (m.index - last < 90) continue;\n      last = m.index;\n      const s = t.slice(Math.max(0, m.index - 80), m.index + 80).trim();\n      if (seen.has(s)) continue;\n      seen.add(s); n++; people.push(s);\n    }\n  }\n  return { json: { d, urls: parts.map(p => p[0]), people: people.slice(0, 26) } };\n});",
+        "language": "javaScript",
+        "mode": "runOnceForAllItems"
+      }
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Rtcc4oSgvJZS0Ugj",
+      "projectId": "WCIiaWERZpaZ5IaT",
+      "createdAt": "2026-12-27T18:12:17.981Z",
+      "updatedAt": "2026-12-27T18:12:17.981Z"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-27T18:14:36.979Z",
+  "versionId": "3b03a2ce-55db-46d5-bfec-f29df985a6ac"
+}
