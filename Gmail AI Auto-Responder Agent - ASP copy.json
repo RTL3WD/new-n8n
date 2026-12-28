@@ -1,0 +1,678 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Mark As Promo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark As Promo": {
+      "main": [
+        [
+          {
+            "node": "Remove from Inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove from Inbox": {
+      "main": [
+        [
+          {
+            "node": "Marked As Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Read": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-28T01:08:25.891Z",
+  "id": "VItIOSpoMZNeCayL",
+  "isArchived": true,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Gmail AI Auto-Responder Agent - ASP copy",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## When I receive an Email\n",
+        "height": 619.7495413344259,
+        "width": 304.10628068244364
+      },
+      "id": "97c89b43-d846-43d7-80ab-40007492b9e1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -576,
+        304
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "5095db80-0a0a-4fbf-8327-da2732dab12a",
+              "leftValue": "={{ $json.textAsHtml }}",
+              "rightValue": "Unsubscribe",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "04c56a74-279e-4c98-ba15-bf5bea6d406a",
+              "leftValue": "={{ $json.textAsHtml }}",
+              "rightValue": "unsubscribe",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a55fbb90-8865-4a50-82a5-6d1ae3769d72",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "noreply",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6ac827b9-0354-4847-a6f4-88b9a37d2e43",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "no-reply",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b34a718e-32dc-41cc-be60-c92a3bc01547",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "dmarcreport@microsoft.com",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "d87f91e6-9cb3-48c2-9cbd-35e90d693f66",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "@itex.net",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "78c58338-7f00-428d-b8e5-bdc2902e10b9",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "@cohatch.com",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "2a2f839b-31e4-4390-944f-8e3cb7aa71aa",
+              "leftValue": "={{ $json.html.toString() }}",
+              "rightValue": "unsubscribe",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "a84e2f73-c3f2-4882-9e3a-019ee3f90f36",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ... If the email content contains Unsubscribe or noreply in email address",
+        "height": 615.8483784322938
+      },
+      "id": "0bf7e7c2-8316-4072-9fca-1eb8b2fede47",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Email Contains Unsubscribe & Not Apart of Exceptions List\n- Label Email as Promotional and Remove Inbox Label",
+        "height": 341,
+        "width": 777
+      },
+      "id": "2b420eaf-2d4e-4e9d-add9-c0a05f384215",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        368,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "b11068ec-9d66-4ab8-9c33-54cf57205ddd",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "upwork.com",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6316af34-13b0-4aa5-9cb6-0d86b4b4a312",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "stpete.com",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "4b4daa80-0dd3-41be-92d3-1e0da79cc0c0",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        144,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Email Exception List\n### Emails I want to receive\n\n1. Upwork.com\n2. Stpete.com",
+        "height": 499.22741194637877,
+        "width": 337.64932390001724
+      },
+      "id": "324afa1a-8ad5-48b6-83ed-a73295388602",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# Basic Email Management Automation\n1. Check every half hr for emails received\n\n2. If the email contains unsubscribe as apart of the message contents or no reply is apart of the from email address\nA. If Yes to #2, Mark as promo email and remove from inbox. Upload the pdf file to the assistant\nB. If No to #2, Continue to #3.\n\n3. Assess if message needs a reply\nA. If Yes to #3, Write response\nB. If No to #3, Mark as Read\n\n4. If Write Response, afterward put response in drafts\n\n5. Send original email via email to cell phone number to receive text notification\n\nREQUIREMENTS:\n- Google CLoud Platform Gmail OAuth\n- OpenAi Key\n- List of desired email filters",
+        "height": 619.3126984597945,
+        "width": 438.43317466301903
+      },
+      "id": "8371e898-55b1-4cc9-b5e9-98c8b7e96214",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "addLabels",
+        "threadId": "={{ $json.threadId }}",
+        "labelIds": [
+          "CATEGORY_PROMOTIONS"
+        ]
+      },
+      "id": "a3f0b731-45cb-4aff-8cb4-8e3d9ac4b417",
+      "name": "Mark As Promo",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        432,
+        304
+      ],
+      "webhookId": "176f99c8-4122-47fc-8486-ea6ae43bd906",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "removeLabels",
+        "threadId": "={{ $json.id }}",
+        "labelIds": [
+          "INBOX"
+        ]
+      },
+      "id": "8bf3fa0b-6c7f-4803-92f9-cb2bc9e43879",
+      "name": "Remove from Inbox",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        304
+      ],
+      "webhookId": "0f5dbe7a-9daf-416c-9079-3608cfe38ff6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "3b81aefe-dc74-4c44-be8d-09d395acea79",
+              "leftValue": "={{ $json.headers.subject }}",
+              "rightValue": "Coolify",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "9638d787-a3e5-44a5-9d23-403c5e8e86b5",
+      "name": "If2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        48,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "height": 395.97033175200016,
+        "width": 333.1857361058855
+      },
+      "id": "f6afeac5-6012-44d5-8229-0ef27764feb7",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "id": "327a6059-7591-4c21-974a-886785b1f679",
+      "name": "Marked As Read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        944,
+        304
+      ],
+      "webhookId": "877c56d9-3eb7-4c1b-85da-88d310acfa5f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Evaluate if the email requires a response\n- If no response is needed, mark the email as read and take no further action.\n- If a response is needed, proceed to craft two versions of the response",
+        "height": 580,
+        "width": 780
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        528
+      ],
+      "typeVersion": 1,
+      "id": "bc453da4-eba3-4c96-b688-6d67d38ccf55",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "model": "claude-3-5-sonnet-20241022",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        944
+      ],
+      "id": "8720e8f4-3800-4f19-b478-6405231c8ab5",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "tFBsH2tS7LeHHy6G",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.threadId }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        944
+      ],
+      "id": "bb72628c-2003-473b-88d1-b76c3b7b419b",
+      "name": "Mark Read",
+      "webhookId": "5aa7928f-5c78-494b-bcdb-039fbb4e7281",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $fromAI('subject', 'the subject of the email response' ) }}",
+        "message": "={{ $fromAI('message', 'the message of the email response' ) }}",
+        "options": {
+          "threadId": "={{ $json.threadId }}",
+          "sendTo": "={{ $('Gmail is Received').item.json.from.text }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1008,
+        944
+      ],
+      "id": "ff76b90b-0ed7-429c-8967-e7651467f0f0",
+      "name": "Draft",
+      "webhookId": "4b90a18f-b694-4c14-a670-cafa27e32abc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        624
+      ],
+      "id": "41335c0e-83f4-4088-b092-0de8f2b6bf54",
+      "name": "Gmail",
+      "webhookId": "9b45cac4-a43d-4052-9ada-d2f8bc7d7f9a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3a7d50ce-f5ae-442f-ada8-13f41d975234",
+              "leftValue": "={{ $json.headers.subject }}",
+              "rightValue": "Invitation",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        800
+      ],
+      "id": "5e3d8880-93e2-4e9d-8d96-1aa631fd5f83",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/20 * * * * "
+            }
+          ]
+        },
+        "simple": false,
+        "maxResults": 20,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -496,
+        528
+      ],
+      "id": "8d7bd8fa-ce6e-422c-81f2-5865e37519bf",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        720
+      ],
+      "id": "52880093-8903-4c30-b471-f444f94a8758",
+      "name": "AI Agent"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "VItIOSpoMZNeCayL",
+      "projectId": "WCIiaWERZpaZ5IaT",
+      "createdAt": "2026-12-28T01:08:25.911Z",
+      "updatedAt": "2026-12-28T01:08:25.911Z"
+    }
+  ],
+  "staticData": {
+    "node:Gmail Trigger": {
+      "Gmail Trigger": {
+        "lastTimeChecked": 1798420769
+      }
+    }
+  },
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-12-28T01:20:58.000Z",
+  "versionId": "0cbd60bc-d6b7-474b-ae7f-d99abd10d0ee"
+}
