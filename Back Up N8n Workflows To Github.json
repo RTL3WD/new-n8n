@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "2bccfd8f-a0d8-457e-8f46-047a9e649efb",
+    "versionId": "71921094-0710-4071-a981-8039307eb686",
     "workflowId": "QfbAx4UUQyU39UDq",
     "nodes": [
       {
@@ -10,8 +10,8 @@
         "name": "On clicking 'execute'",
         "type": "n8n-nodes-base.manualTrigger",
         "position": [
-          835,
-          335
+          848,
+          336
         ],
         "typeVersion": 1
       },
@@ -30,10 +30,11 @@
         "type": "n8n-nodes-base.github",
         "position": [
           1680,
-          300
+          304
         ],
         "typeVersion": 1,
         "alwaysOutputData": true,
+        "webhookId": "47d8d452-626a-45b6-9a49-10a0d305ca60",
         "credentials": {
           "githubApi": {
             "id": "TkCEaQwvjowxtgSx",
@@ -67,7 +68,7 @@
         "type": "n8n-nodes-base.switch",
         "position": [
           2320,
-          440
+          448
         ],
         "typeVersion": 1
       },
@@ -89,7 +90,7 @@
         "type": "n8n-nodes-base.noOp",
         "position": [
           2560,
-          440
+          448
         ],
         "typeVersion": 1
       },
@@ -100,7 +101,7 @@
         "type": "n8n-nodes-base.noOp",
         "position": [
           2560,
-          620
+          624
         ],
         "typeVersion": 1
       },
@@ -118,10 +119,11 @@
         "name": "GitHub Edit",
         "type": "n8n-nodes-base.github",
         "position": [
-          2740,
-          440
+          2752,
+          448
         ],
         "typeVersion": 1,
+        "webhookId": "fa87c080-fb10-4285-88dc-3ff618b36a89",
         "credentials": {
           "githubApi": {
             "id": "TkCEaQwvjowxtgSx",
@@ -142,10 +144,11 @@
         "name": "GitHub Create",
         "type": "n8n-nodes-base.github",
         "position": [
-          2740,
-          620
+          2752,
+          624
         ],
         "typeVersion": 1,
+        "webhookId": "742a891e-af81-4137-9d31-016f447a2815",
         "credentials": {
           "githubApi": {
             "id": "TkCEaQwvjowxtgSx",
@@ -162,8 +165,8 @@
         "name": "OneAtATime",
         "type": "n8n-nodes-base.splitInBatches",
         "position": [
-          1460,
-          460
+          1472,
+          464
         ],
         "typeVersion": 1
       },
@@ -187,28 +190,8 @@
         "name": "Globals",
         "type": "n8n-nodes-base.set",
         "position": [
-          1020,
-          460
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "triggerTimes": {
-            "item": [
-              {
-                "mode": "everyX",
-                "value": 12
-              }
-            ]
-          }
-        },
-        "id": "9815a578-3e63-4128-bea5-8301745606b7",
-        "name": "Every 12 hours",
-        "type": "n8n-nodes-base.cron",
-        "position": [
-          835,
-          595
+          1024,
+          464
         ],
         "typeVersion": 1
       },
@@ -222,7 +205,7 @@
         "name": "Note",
         "type": "n8n-nodes-base.stickyNote",
         "position": [
-          380,
+          384,
           240
         ],
         "typeVersion": 1
@@ -238,7 +221,7 @@
         "type": "n8n-nodes-base.stickyNote",
         "position": [
           1440,
-          180
+          192
         ],
         "typeVersion": 1
       },
@@ -252,8 +235,8 @@
         "name": "Note3",
         "type": "n8n-nodes-base.stickyNote",
         "position": [
-          2280,
-          120
+          2288,
+          128
         ],
         "typeVersion": 1
       },
@@ -266,8 +249,8 @@
         "name": "n8n",
         "type": "n8n-nodes-base.n8n",
         "position": [
-          1220,
-          460
+          1232,
+          464
         ],
         "typeVersion": 1,
         "credentials": {
@@ -286,7 +269,7 @@
         "type": "n8n-nodes-base.code",
         "position": [
           2080,
-          440
+          448
         ],
         "typeVersion": 1
       },
@@ -296,10 +279,27 @@
         "name": "Merge",
         "type": "n8n-nodes-base.merge",
         "position": [
-          1900,
-          440
+          1904,
+          448
         ],
         "typeVersion": 2
+      },
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {}
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          816,
+          640
+        ],
+        "id": "5813e94d-8498-4a41-8be4-9aad097e170b",
+        "name": "Schedule Trigger"
       }
     ],
     "connections": {
@@ -454,7 +454,7 @@
           ]
         ]
       },
-      "Every 12 hours": {
+      "On clicking 'execute'": {
         "main": [
           [
             {
@@ -465,7 +465,7 @@
           ]
         ]
       },
-      "On clicking 'execute'": {
+      "Schedule Trigger": {
         "main": [
           [
             {
@@ -478,14 +478,14 @@
       }
     },
     "nodeGroups": [],
-    "authors": "system migration",
-    "name": null,
-    "description": null,
-    "autosaved": false,
-    "createdAt": "2025-11-26T12:17:32.832Z",
-    "updatedAt": "2025-11-26T12:17:32.832Z"
+    "authors": "Robert Lord",
+    "name": "Version 71921094",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-28T01:03:20.720Z",
+    "updatedAt": "2026-12-28T01:03:26.000Z"
   },
-  "activeVersionId": "2bccfd8f-a0d8-457e-8f46-047a9e649efb",
+  "activeVersionId": "71921094-0710-4071-a981-8039307eb686",
   "connections": {
     "n8n": {
       "main": [
@@ -638,7 +638,7 @@
         ]
       ]
     },
-    "Every 12 hours": {
+    "On clicking 'execute'": {
       "main": [
         [
           {
@@ -649,7 +649,7 @@
         ]
       ]
     },
-    "On clicking 'execute'": {
+    "Schedule Trigger": {
       "main": [
         [
           {
@@ -677,8 +677,8 @@
       "name": "On clicking 'execute'",
       "type": "n8n-nodes-base.manualTrigger",
       "position": [
-        835,
-        335
+        848,
+        336
       ],
       "typeVersion": 1
     },
@@ -697,10 +697,11 @@
       "type": "n8n-nodes-base.github",
       "position": [
         1680,
-        300
+        304
       ],
       "typeVersion": 1,
       "alwaysOutputData": true,
+      "webhookId": "47d8d452-626a-45b6-9a49-10a0d305ca60",
       "credentials": {
         "githubApi": {
           "id": "TkCEaQwvjowxtgSx",
@@ -734,7 +735,7 @@
       "type": "n8n-nodes-base.switch",
       "position": [
         2320,
-        440
+        448
       ],
       "typeVersion": 1
     },
@@ -756,7 +757,7 @@
       "type": "n8n-nodes-base.noOp",
       "position": [
         2560,
-        440
+        448
       ],
       "typeVersion": 1
     },
@@ -767,7 +768,7 @@
       "type": "n8n-nodes-base.noOp",
       "position": [
         2560,
-        620
+        624
       ],
       "typeVersion": 1
     },
@@ -785,10 +786,11 @@
       "name": "GitHub Edit",
       "type": "n8n-nodes-base.github",
       "position": [
-        2740,
-        440
+        2752,
+        448
       ],
       "typeVersion": 1,
+      "webhookId": "fa87c080-fb10-4285-88dc-3ff618b36a89",
       "credentials": {
         "githubApi": {
           "id": "TkCEaQwvjowxtgSx",
@@ -809,10 +811,11 @@
       "name": "GitHub Create",
       "type": "n8n-nodes-base.github",
       "position": [
-        2740,
-        620
+        2752,
+        624
       ],
       "typeVersion": 1,
+      "webhookId": "742a891e-af81-4137-9d31-016f447a2815",
       "credentials": {
         "githubApi": {
           "id": "TkCEaQwvjowxtgSx",
@@ -829,8 +832,8 @@
       "name": "OneAtATime",
       "type": "n8n-nodes-base.splitInBatches",
       "position": [
-        1460,
-        460
+        1472,
+        464
       ],
       "typeVersion": 1
     },
@@ -854,28 +857,8 @@
       "name": "Globals",
       "type": "n8n-nodes-base.set",
       "position": [
-        1020,
-        460
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "triggerTimes": {
-          "item": [
-            {
-              "mode": "everyX",
-              "value": 12
-            }
-          ]
-        }
-      },
-      "id": "9815a578-3e63-4128-bea5-8301745606b7",
-      "name": "Every 12 hours",
-      "type": "n8n-nodes-base.cron",
-      "position": [
-        835,
-        595
+        1024,
+        464
       ],
       "typeVersion": 1
     },
@@ -889,7 +872,7 @@
       "name": "Note",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        380,
+        384,
         240
       ],
       "typeVersion": 1
@@ -905,7 +888,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "position": [
         1440,
-        180
+        192
       ],
       "typeVersion": 1
     },
@@ -919,8 +902,8 @@
       "name": "Note3",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        2280,
-        120
+        2288,
+        128
       ],
       "typeVersion": 1
     },
@@ -933,8 +916,8 @@
       "name": "n8n",
       "type": "n8n-nodes-base.n8n",
       "position": [
-        1220,
-        460
+        1232,
+        464
       ],
       "typeVersion": 1,
       "credentials": {
@@ -953,7 +936,7 @@
       "type": "n8n-nodes-base.code",
       "position": [
         2080,
-        440
+        448
       ],
       "typeVersion": 1
     },
@@ -963,14 +946,34 @@
       "name": "Merge",
       "type": "n8n-nodes-base.merge",
       "position": [
-        1900,
-        440
+        1904,
+        448
       ],
       "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        816,
+        640
+      ],
+      "id": "5813e94d-8498-4a41-8be4-9aad097e170b",
+      "name": "Schedule Trigger"
     }
   ],
   "pinData": {},
-  "settings": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
   "shared": [
     {
       "role": "workflow:owner",
@@ -980,9 +983,18 @@
       "updatedAt": "2024-10-10T15:20:19.983Z"
     }
   ],
-  "staticData": null,
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    }
+  },
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2024-10-10T15:44:51.000Z",
-  "versionId": "2bccfd8f-a0d8-457e-8f46-047a9e649efb"
+  "updatedAt": "2026-12-28T01:03:20.719Z",
+  "versionId": "71921094-0710-4071-a981-8039307eb686"
 }
