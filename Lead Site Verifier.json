@@ -3,17 +3,6 @@
   "activeVersion": null,
   "activeVersionId": null,
   "connections": {
-    "Domains In": {
-      "main": [
-        [
-          {
-            "node": "List Domains",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "List Domains": {
       "main": [
         [
@@ -47,22 +36,44 @@
         ]
       ]
     },
-    "Fetch Detail Pages": {
+    "Domains In": {
       "main": [
         [
           {
-            "node": "Summarize Sites",
+            "node": "Read Lead Sheet",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Summarize Sites": {
+    "Read Lead Sheet": {
       "main": [
         [
           {
-            "node": "People Detail",
+            "node": "List Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Detail Pages": {
+      "main": [
+        [
+          {
+            "node": "Compact Checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compact Checks": {
+      "main": [
+        [
+          {
+            "node": "Save Checks",
             "type": "main",
             "index": 0
           }
@@ -121,7 +132,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn (b.domains || []).map(d => ({ json: { domain: d, url: 'https://' + d + '/' } }));"
+        "jsCode": "const b = $('Domains In').first().json.body || {};\nconst rows = $input.all().map(i => i.json);\nreturn rows.filter(r => r.row_number >= b.from && r.row_number <= b.to && !(b.skip || []).includes(r.row_number) && r.domain).map(r => ({ json: { domain: String(r.domain).trim(), url: 'https://' + String(r.domain).trim() + '/', row: r.row_number, sheet: { company: r.company, city: r.hq_city, state: r.hq_state, industry: r.industry, band: r.employee_band, n8n: r.n8n_evidence_url, ver: r.n8n_version, name: r.contact_name, title: r.contact_title, email: r.contact_email, phone: r.contact_phone, conf: r.confidence } } }));"
       }
     },
     {
@@ -232,23 +243,41 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "499df2fc-9c53-42a1-b62a-b51053a034c2",
-      "name": "Summarize Sites",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "7e7bcb31-c377-40bd-9d2d-2060e9ed41fa",
+      "name": "Read Lead Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
       "position": [
-        752,
-        0
+        200,
+        500
       ],
       "parameters": {
-        "mode": "runOnceForAllItems",
-        "language": "javaScript",
-        "jsCode": "const domains = $('List Domains').all();\nconst homes = $('Fetch Home Page').all();\nconst meta = $('Pick Pages').all();\nconst pages = $input.all();\nconst dec = s => s.replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;|&#x27;/g, \"'\").replace(/&nbsp;|&#160;/g, ' ').replace(/&quot;/g, '\"').replace(/&copy;|&#169;/g, '©').replace(/&#8211;|&ndash;/g, '-').replace(/&reg;/g, '');\nconst strip = h => dec(h.replace(/<script[^]*?<[/]script>/gi, ' ').replace(/<style[^]*?<[/]style>/gi, ' ').replace(/<svg[^]*?<[/]svg>/gi, ' ').replace(/<[^>]+>/g, ' | ')).replace(/[ \\n\\r\\t]+/g, ' ').replace(/( *[|] *)+/g, ' | ');\nconst uniq = a => [...new Set(a)];\nreturn domains.map((x, i) => {\n  const d = x.json.domain;\n  const list = [{ url: x.json.url, r: homes[i] ? homes[i].json : {} }];\n  meta.forEach((m, k) => { if (m.json.domain === d) list.push({ url: m.json.url, r: pages[k] ? pages[k].json : {} }); });\n  const ok = list.filter(p => String(p.r.data || '').length > 300 && Number(p.r.statusCode) < 400);\n  const htmls = ok.map(p => String(p.r.data));\n  const all = htmls.join(' ');\n  const g = (re) => { const m = all.match(re); return m ? dec(m[1]).trim().slice(0, 160) : ''; };\n  const texts = htmls.map(strip);\n  const text = texts.join(' || ');\n  const grab = (re, before, after, max) => { const o = []; let m; let last = -999; const r = new RegExp(re.source, 'g' + re.flags.replace('g', '')); while ((m = r.exec(text)) && o.length < max) { if (m.index - last < after) continue; last = m.index; o.push(text.slice(Math.max(0, m.index - before), m.index + after).trim()); } return uniq(o); };\n  const ld = uniq((all.match(/\"(legalName|streetAddress|addressLocality|addressRegion|addressCountry|founder)\" *: *(\"[^\"]{1,90}\"|[{][^}]{1,140}[}])/g) || [])).slice(0, 10);\n  return { json: {\n    d, st: list.map(p => p.r.statusCode || 'ERR').join(','),\n    title: g(/<title[^>]*>([^<]*)</i), site: g(/property=[\"']og:site_name[\"'][^>]*content=[\"']([^\"']*)/i) || g(/content=[\"']([^\"']*)[\"'][^>]*property=[\"']og:site_name/i),\n    desc: g(/name=[\"']description[\"'][^>]*content=\"([^\"]*)/i), ld,\n    emails: uniq((all.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,6}/g) || []).map(e => e.toLowerCase()).filter(e => !/[.](png|jpg|jpeg|gif|webp|svg|js|css)$|sentry|example|wixpress|domain[.]com/.test(e))).slice(0, 7),\n    phones: uniq((text.match(/[(]?[2-9][0-9]{2}[)]?[ .-]{1,2}[0-9]{3}[ .-][0-9]{4}/g) || []).concat((all.match(/tel:[+0-9() .-]{10,18}/g) || [])).map(p => p.replace(/[^0-9]/g, '').slice(-10))).slice(0, 6),\n    addr: grab(/[A-Z][A-Za-z .]{2,25},? *[|]? *(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]),? *[|]? *[0-9]{5}/, 45, 60, 3),\n    people: grab(/(Co-?Founder|Founder|CEO|Chief Executive|Owner|President|Managing Director|Principal|Executive Director|Chancellor)/, 60, 55, 7),\n    copy: grab(/©|Copyright/, 0, 80, 2)\n  } };\n});"
+        "authentication": "oAuth2",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1I8Gs6YI41bAWwQxCx4pCRftFlgw8yUoQD0bqvI354fI"
+        },
+        "operation": "read",
+        "options": {},
+        "resource": "sheet",
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "Verified US Leads",
+          "mode": "list",
+          "value": 1909616852
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sKITsW661Itsg15I",
+          "name": "Google Sheets account - ASP"
+        }
       }
     },
     {
-      "id": "87053af2-483f-4be9-baeb-57d90f195d50",
-      "name": "People Detail",
+      "id": "9f495aec-7bad-4196-83c1-f523ba275bfb",
+      "name": "Compact Checks",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -256,16 +285,85 @@
         300
       ],
       "parameters": {
-        "jsCode": "const meta = $('Pick Pages').all();\nconst pages = $('Fetch Detail Pages').all();\nconst homes = $('Fetch Home Page').all();\nconst strip = h => h.replace(/<script[^]*?<[/]script>/gi, ' ').replace(/<style[^]*?<[/]style>/gi, ' ').replace(/<svg[^]*?<[/]svg>/gi, ' ').replace(/<[^>]+>/g, ' | ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/[ \\n\\r\\t]+/g, ' ').replace(/( *[|] *)+/g, ' | ');\nreturn $('List Domains').all().map((x, i) => {\n  const d = x.json.domain;\n  const parts = [];\n  meta.forEach((m, k) => { if (m.json.domain === d && pages[k]) parts.push([m.json.url, strip(String(pages[k].json.data || ''))]); });\n  parts.push(['home', strip(String((homes[i] && homes[i].json.data) || ''))]);\n  const seen = new Set();\n  const people = [];\n  for (const [u, t] of parts) {\n    const re = /(Founder|founder|CEO|Chief Executive|Owner |President|Managing Director|Chief Technology|Headquarter|headquarter)/g;\n    let m; let last = -999; let n = 0;\n    while ((m = re.exec(t)) && n < 14) {\n      if (m.index - last < 90) continue;\n      last = m.index;\n      const s = t.slice(Math.max(0, m.index - 80), m.index + 80).trim();\n      if (seen.has(s)) continue;\n      seen.add(s); n++; people.push(s);\n    }\n  }\n  return { json: { d, urls: parts.map(p => p[0]), people: people.slice(0, 26) } };\n});",
+        "jsCode": "const domains = $('List Domains').all();\nconst homes = $('Fetch Home Page').all();\nconst meta = $('Pick Pages').all();\nconst pages = $input.all();\nconst dec = s => s.replace(/&amp;|&#038;|&#38;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;|&#x27;|&apos;/g, \"'\").replace(/&nbsp;|&#160;/g, ' ').replace(/&quot;|&ldquo;|&rdquo;|&#822[01];/g, '\"').replace(/&copy;|&#169;/g, '©').replace(/&#821[12];|&ndash;|&mdash;/g, '-').replace(/&reg;|&#174;/g, '').replace(/&middot;|&#183;/g, '·');\nconst strip = h => dec(h.replace(/<script[^]*?<[/]script>/gi, ' ').replace(/<style[^]*?<[/]style>/gi, ' ').replace(/<svg[^]*?<[/]svg>/gi, ' ').replace(/<!--[^]*?-->/g, ' ').replace(/<[^>]+>/g, ' | ')).replace(/[ \\n\\r\\t]+/g, ' ').replace(/( *[|] *)+/g, ' | ');\nconst uniq = a => [...new Set(a)];\nconst T = /(Co-?[Ff]ounder|Founder|founder|founded by|CEO|Chief Executive|Owner|owner|President|Managing (Director|Partner|Member)|Principal|Executive Director|Chief Operating|COO|CTO|Chief Technology|General Manager|Founding Partner|Chancellor|Attorney General)/g;\nconst N = /[A-Z][a-zA-Z'.-]+ (?:[A-Z][a-zA-Z'.\"-]* ){0,2}[A-Z][a-zA-Z'-]+/;\nreturn domains.map((x, i) => {\n  const d = x.json.domain; const sh = x.json.sheet;\n  const list = [];\n  meta.forEach((m, k) => { if (m.json.domain === d) list.push({ url: m.json.url, r: pages[k] ? pages[k].json : {} }); });\n  list.sort((a, b) => (/team|leader|people|founder/.test(b.url) ? 1 : 0) - (/team|leader|people|founder/.test(a.url) ? 1 : 0));\n  list.push({ url: 'home', r: homes[i] ? homes[i].json : {} });\n  const ok = list.filter(p => String(p.r.data || '').length > 300 && Number(p.r.statusCode) < 400);\n  const homeHtml = ok.length ? String(ok[ok.length - 1].r.data) : '';\n  const all = ok.map(p => String(p.r.data)).join(' ');\n  const g = (h, re) => { const m = h.match(re); return m ? dec(m[1]).trim().slice(0, 120) : ''; };\n  const texts = ok.map(p => strip(String(p.r.data)));\n  const text = texts.join(' || ');\n  const people = [];\n  for (const t of texts) { T.lastIndex = 0; let m; let last = -99; let n = 0; while ((m = T.exec(t)) && n < 9 && people.length < 16) { if (m.index - last < 50) continue; const s = t.slice(Math.max(0, m.index - 60), m.index + 75); if (!N.test(t.slice(Math.max(0, m.index - 45), m.index)) && !N.test(t.slice(m.index + m[0].length, m.index + m[0].length + 40))) continue; last = m.index; if (people.includes(s)) continue; people.push(s); n++; } }\n  const grab = (re, before, after, max) => { const o = []; let m; let last = -999; while ((m = re.exec(text)) && o.length < max) { if (m.index - last < after) continue; last = m.index; o.push(text.slice(Math.max(0, m.index - before), m.index + after).trim()); } return uniq(o); };\n  const emails = uniq((dec(all).replace(/%40/g, '@').match(/[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,10}/g) || []).map(e => e.toLowerCase()).filter(e => !/[.](png|jpg|jpeg|gif|webp|svg|js|css|avif)$|sentry|example|wixpress|yourcompany|@company|@email|@domain|your@|you@|name@/.test(e)));\n  const digits = all.replace(/[^0-9]+/g, ' ').replace(/ /g, '');\n  const ph = String(sh.phone || '').replace(/[^0-9]/g, '').slice(-10);\n  const phones = uniq((text.match(/[(]?[2-9][0-9]{2}[)]?[ .-]{1,2}[0-9]{3}[ .-][0-9]{4}/g) || []).concat(all.match(/tel:[+0-9() .%-]{10,20}/g) || []).map(p => p.replace(/%20/g, '').replace(/[^0-9]/g, '').slice(-10)));\n  const ld = uniq(all.match(/\"(legalName|streetAddress|addressLocality|addressRegion|addressCountry|founder)\" *: *(\"[^\"]{1,90}\"|[[]? *[{][^}]{1,160}[}])/g) || []).slice(0, 9);\n  const out = { st: list.map(p => p.r.statusCode || 'ERR').join(','), title: g(homeHtml, /<title[^>]*>([^<]*)</i), site: g(homeHtml, /property=[\"']og:site_name[\"'][^>]*content=[\"']([^\"']*)/i) || g(homeHtml, /content=[\"']([^\"']*)[\"'][^>]*property=[\"']og:site_name/i), desc: g(homeHtml, /name=[\"']description[\"'][^>]*content=\"([^\"]*)/i), ld, emails: emails.slice(0, 8), emailOn: !!sh.email && emails.includes(String(sh.email).toLowerCase()), phoneOn: !!ph && (phones.includes(ph) || digits.includes(ph)), phones: phones.slice(0, 5), addr: grab(/[A-Z][A-Za-z .]{2,25},? *[|]? *(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]|Florida|Texas|California|New York|Illinois|Ohio|Georgia),? *[|]? *[0-9]{5}/g, 45, 50, 3), people, copy: grab(/©|Copyright/g, 0, 75, 1), nameOn: !!sh.name && text.includes(sh.name), nameCtx: sh.name && text.includes(sh.name) ? text.slice(Math.max(0, text.indexOf(sh.name) - 40), text.indexOf(sh.name) + 90) : '', cityOn: String(sh.city || '').split(' ').some((w, a, arr) => a === arr.length - 1 && w.length > 2 && text.includes(w)), len: text.length };\n  return { json: { sheet_row: x.json.row, domain: d, sheet: JSON.stringify(sh), site: JSON.stringify(out) } };\n});",
         "language": "javaScript",
         "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "5ee640ae-496f-4f02-b9fb-2bb4e20fac11",
+      "name": "Save Checks",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1700,
+        300
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sheet_row",
+              "id": "sheet_row",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "domain",
+              "id": "domain",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sheet",
+              "id": "sheet",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "site",
+              "id": "site",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "sheet": "={{ $json.sheet }}",
+            "sheet_row": "={{ $json.sheet_row }}",
+            "site": "={{ $json.site }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "lkLWypPwCDWo22vB"
+        },
+        "operation": "insert",
+        "options": {},
+        "resource": "row"
       }
     }
   ],
   "pinData": null,
   "settings": {
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none"
   },
   "shared": [
     {
@@ -279,6 +377,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-12-27T18:14:36.979Z",
-  "versionId": "3b03a2ce-55db-46d5-bfec-f29df985a6ac"
+  "updatedAt": "2026-12-28T01:52:28.727Z",
+  "versionId": "8aaf29ff-27df-4748-8b65-334434224ff7"
 }
