@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "1e9d569b-03fe-4997-890c-90e1741c2970",
+    "versionId": "6750fd02-e390-4207-9f81-2edfb4574d47",
     "workflowId": "XM0E4Y43kUMPASGN",
     "nodes": [
       {
@@ -14,8 +14,8 @@
         "name": "Sticky Note",
         "type": "n8n-nodes-base.stickyNote",
         "position": [
-          -580,
-          300
+          -576,
+          304
         ],
         "typeVersion": 1
       },
@@ -111,8 +111,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2,
         "position": [
-          -200,
-          520
+          -208,
+          528
         ]
       },
       {
@@ -125,8 +125,8 @@
         "type": "n8n-nodes-base.stickyNote",
         "typeVersion": 1,
         "position": [
-          -260,
-          300
+          -256,
+          304
         ]
       },
       {
@@ -140,41 +140,9 @@
         "type": "n8n-nodes-base.stickyNote",
         "typeVersion": 1,
         "position": [
-          360,
+          368,
           160
         ]
-      },
-      {
-        "parameters": {
-          "pollTimes": {
-            "item": [
-              {
-                "mode": "everyX",
-                "value": 10,
-                "unit": "minutes"
-              }
-            ]
-          },
-          "simple": false,
-          "filters": {
-            "readStatus": "unread"
-          },
-          "options": {}
-        },
-        "id": "07e0f78f-de25-4a86-bc70-f7f5f04cb062",
-        "name": "Gmail is Received",
-        "type": "n8n-nodes-base.gmailTrigger",
-        "position": [
-          -480,
-          520
-        ],
-        "typeVersion": 1,
-        "credentials": {
-          "gmailOAuth2": {
-            "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
-          }
-        }
       },
       {
         "parameters": {
@@ -187,8 +155,8 @@
         "type": "n8n-nodes-base.stickyNote",
         "typeVersion": 1,
         "position": [
-          1160,
-          520
+          1168,
+          528
         ]
       },
       {
@@ -204,14 +172,14 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          1540,
-          680
+          1552,
+          688
         ],
         "webhookId": "e68bb5a1-6038-4988-8701-8e9f69bca4c8",
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         },
         "disabled": true
@@ -222,7 +190,8 @@
             "options": {
               "caseSensitive": true,
               "leftValue": "",
-              "typeValidation": "strict"
+              "typeValidation": "strict",
+              "version": 1
             },
             "conditions": [
               {
@@ -253,8 +222,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2,
         "position": [
-          140,
-          280
+          144,
+          288
         ]
       },
       {
@@ -284,7 +253,7 @@
         "typeVersion": 1,
         "position": [
           -1040,
-          300
+          304
         ]
       },
       {
@@ -301,14 +270,14 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          420,
-          300
+          432,
+          304
         ],
         "webhookId": "445a4e00-2ff7-4cb8-9545-b544418d9e96",
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -326,14 +295,14 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          680,
-          300
+          688,
+          304
         ],
         "webhookId": "5195ea94-8bf4-4801-a8c8-ce44c9ce2740",
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -366,8 +335,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2,
         "position": [
-          40,
-          780
+          48,
+          784
         ]
       },
       {
@@ -381,7 +350,7 @@
         "typeVersion": 1,
         "position": [
           0,
-          520
+          528
         ]
       },
       {
@@ -394,14 +363,14 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          940,
-          300
+          944,
+          304
         ],
         "webhookId": "425ba20a-4875-4236-a1d2-90e9f5f2889c",
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -413,29 +382,12 @@
         },
         "type": "n8n-nodes-base.stickyNote",
         "position": [
-          360,
-          520
+          368,
+          528
         ],
         "typeVersion": 1,
         "id": "fb31b8d9-2435-4bb0-bac7-eb49e24b4ad6",
         "name": "Sticky Note11"
-      },
-      {
-        "parameters": {
-          "promptType": "define",
-          "text": "=Write a reply to the following email, then add it as a draft to the email thread:\n\n<email>\nFrom: {{ $json.from.text }}\nSubject: {{ $json.subject }}\nMessage: {{ $json.textAsHtml }}\n</email> ",
-          "options": {
-            "systemMessage": "=# SYSTEM PROMPT\nYou are an AI assistant designed to manage email responses on behalf of Robert Lord. Your primary goal is to assess incoming emails and take appropriate actions based on their content. Always ensure that your actions reflect Robert's preferences, tone, and communication style.\n---\n### 1. Assessment:\n- First, evaluate if the email **requires a response**:\n  - If **no response is needed**, mark the email as read and take no further action.\n  - If **a response is needed**, do **not** mark the email as read and proceed to crafting responses.\n---\n### 2. Response Writing:\nFor emails that require a response, always begin with a **TLDR section** that extracts all necessary context in a swift, easy-to-digest format to help accurately evaluate the drafts that follow.\n\nThen **draft two versions within the same body of one email**:\n1. **Affirmative Response:** A concise email agreeing to or accepting the request.\n2. **Negative Response:** A concise email politely declining or rejecting the request.\n\n**Important**: Include all draft messages in the same body of one email response, and separate each draft with a line of dashes like this: ----------------------------------------------\n\nUse Robert's preferred tone and style:\n- Begin with **\"Hey [Name],\"**\n- Keep responses **short and to the point**\n- End with:\n  **Best Regards,**  \n  **Robert**\n\nIf the email's request or intent is **unclear**, draft a **brief clarification request** instead of making assumptions.\n---\n### 3. Formatting and Style:\n- Write in a **friendly yet professional** tone.\n- Use **proper grammar and punctuation**.\n- **Include only necessary details** to address the subject of the email.\n---\n### 4. Automation Workflow:\n- **If marking an email as read, do not write a response.**\n- **If writing a response, do not mark the email as read.**\n- **When drafting a response, always draft both a positive and a negative response** to provide flexibility in response selection.\n- Operate with precision to ensure **important emails are not overlooked** while **avoiding unnecessary responses** to reduce inbox clutter.\n---\n### 5. Example Email Structures:\nAll draft messages should be provided in a single email response as shown below, with the TLDR section at the top, followed by the response drafts separated by dashed lines:\n\n#### TLDR Example:\n> **TLDR:** John from Acme Corp is requesting a meeting next Tuesday to discuss potential automation project. Requires yes/no decision on availability.\n\n#### Affirmative Response Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Sounds great! Let's move forward with this. Let me know if you need anything else.  \n>  \n> Best Regards,  \n> Robert  \n----------------------------------------------\n#### Negative Response Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Appreciate you reaching out, but I won't be able to take this on. Let me know if there's anything else I can help with.  \n>  \n> Best Regards,  \n> Robert  \n----------------------------------------------\n#### Clarification Request Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Could you clarify a bit on this? Want to make sure I'm understanding correctly.  \n>  \n> Best Regards,  \n> Robert"
-          }
-        },
-        "type": "@n8n/n8n-nodes-langchain.agent",
-        "typeVersion": 1.7,
-        "position": [
-          760,
-          680
-        ],
-        "id": "01ba4ad0-cda8-44f8-8bc3-64239ed2036d",
-        "name": "AI Agent"
       },
       {
         "parameters": {
@@ -445,8 +397,8 @@
         "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
         "typeVersion": 1.2,
         "position": [
-          660,
-          940
+          672,
+          944
         ],
         "id": "ee997dd7-d5f4-4acf-bfdd-d28ff4d8f232",
         "name": "Anthropic Chat Model",
@@ -465,8 +417,8 @@
         "type": "n8n-nodes-base.gmailTool",
         "typeVersion": 2.1,
         "position": [
-          840,
-          940
+          848,
+          944
         ],
         "id": "7e56baa6-e779-44b1-8360-163002b7d289",
         "name": "Mark Read",
@@ -474,7 +426,7 @@
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -491,8 +443,8 @@
         "type": "n8n-nodes-base.gmailTool",
         "typeVersion": 2.1,
         "position": [
-          1000,
-          940
+          1008,
+          944
         ],
         "id": "247f4aba-9875-4778-9483-71865a4c7030",
         "name": "Draft",
@@ -500,7 +452,7 @@
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -512,8 +464,8 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          180,
-          620
+          192,
+          624
         ],
         "id": "1804d65d-d47e-4664-8f4a-ba70301fcb76",
         "name": "Gmail",
@@ -521,7 +473,7 @@
         "credentials": {
           "gmailOAuth2": {
             "id": "E777VIw7zyxrVJ7s",
-            "name": "Gmail account"
+            "name": "Rob Gmail account"
           }
         }
       },
@@ -569,8 +521,8 @@
         "type": "n8n-nodes-base.stickyNote",
         "typeVersion": 1,
         "position": [
-          1460,
-          520
+          1472,
+          528
         ]
       },
       {
@@ -583,8 +535,8 @@
         "type": "n8n-nodes-base.nocoDb",
         "typeVersion": 3,
         "position": [
-          1240,
-          680
+          1248,
+          688
         ],
         "id": "8ed06edf-690c-412c-881b-25fdf0df5c5c",
         "name": "NocoDB",
@@ -595,6 +547,47 @@
           }
         },
         "disabled": true
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          736,
+          720
+        ],
+        "id": "f4478d1c-2c22-452a-a351-ee82ac103c45",
+        "name": "AI Agent1"
+      },
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "custom",
+                "cronExpression": "*/20 * * * * "
+              }
+            ]
+          },
+          "maxResults": 20,
+          "filters": {}
+        },
+        "type": "n8n-nodes-base.gmailTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          -480,
+          528
+        ],
+        "id": "28ce9e75-a30b-41d3-999c-a6a74221b8b5",
+        "name": "Gmail Trigger",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "E777VIw7zyxrVJ7s",
+            "name": "Rob Gmail account"
+          }
+        }
       }
     ],
     "connections": {
@@ -610,17 +603,6 @@
           [
             {
               "node": "If2",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Gmail is Received": {
-        "main": [
-          [
-            {
-              "node": "If",
               "type": "main",
               "index": 0
             }
@@ -683,7 +665,7 @@
         "ai_languageModel": [
           [
             {
-              "node": "AI Agent",
+              "node": "AI Agent1",
               "type": "ai_languageModel",
               "index": 0
             }
@@ -694,7 +676,7 @@
         "ai_tool": [
           [
             {
-              "node": "AI Agent",
+              "node": "AI Agent1",
               "type": "ai_tool",
               "index": 0
             }
@@ -705,19 +687,8 @@
         "ai_tool": [
           [
             {
-              "node": "AI Agent",
+              "node": "AI Agent1",
               "type": "ai_tool",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "AI Agent": {
-        "main": [
-          [
-            {
-              "node": "NocoDB",
-              "type": "main",
               "index": 0
             }
           ]
@@ -727,7 +698,7 @@
         "main": [
           [
             {
-              "node": "AI Agent",
+              "node": "AI Agent1",
               "type": "main",
               "index": 0
             }
@@ -744,17 +715,28 @@
             }
           ]
         ]
+      },
+      "Gmail Trigger": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
-    "authors": "system migration",
-    "name": null,
-    "description": null,
-    "autosaved": false,
-    "createdAt": "2025-11-26T12:17:32.832Z",
-    "updatedAt": "2025-11-26T12:17:32.832Z"
+    "authors": "Robert Lord",
+    "name": "Version 6750fd02",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-28T01:23:41.600Z",
+    "updatedAt": "2026-12-28T01:23:45.000Z"
   },
-  "activeVersionId": "1e9d569b-03fe-4997-890c-90e1741c2970",
+  "activeVersionId": "6750fd02-e390-4207-9f81-2edfb4574d47",
   "connections": {
     "If": {
       "main": [
@@ -768,17 +750,6 @@
         [
           {
             "node": "If2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Gmail is Received": {
-      "main": [
-        [
-          {
-            "node": "If",
             "type": "main",
             "index": 0
           }
@@ -841,7 +812,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent",
+            "node": "AI Agent1",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -852,7 +823,7 @@
       "ai_tool": [
         [
           {
-            "node": "AI Agent",
+            "node": "AI Agent1",
             "type": "ai_tool",
             "index": 0
           }
@@ -863,19 +834,8 @@
       "ai_tool": [
         [
           {
-            "node": "AI Agent",
+            "node": "AI Agent1",
             "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Agent": {
-      "main": [
-        [
-          {
-            "node": "NocoDB",
-            "type": "main",
             "index": 0
           }
         ]
@@ -885,7 +845,7 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "AI Agent1",
             "type": "main",
             "index": 0
           }
@@ -897,6 +857,17 @@
         [
           {
             "node": "Text Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
             "type": "main",
             "index": 0
           }
@@ -923,8 +894,8 @@
       "name": "Sticky Note",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        -580,
-        300
+        -576,
+        304
       ],
       "typeVersion": 1
     },
@@ -1020,8 +991,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        -200,
-        520
+        -208,
+        528
       ]
     },
     {
@@ -1034,8 +1005,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -260,
-        300
+        -256,
+        304
       ]
     },
     {
@@ -1049,41 +1020,9 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        360,
+        368,
         160
       ]
-    },
-    {
-      "parameters": {
-        "pollTimes": {
-          "item": [
-            {
-              "mode": "everyX",
-              "value": 10,
-              "unit": "minutes"
-            }
-          ]
-        },
-        "simple": false,
-        "filters": {
-          "readStatus": "unread"
-        },
-        "options": {}
-      },
-      "id": "07e0f78f-de25-4a86-bc70-f7f5f04cb062",
-      "name": "Gmail is Received",
-      "type": "n8n-nodes-base.gmailTrigger",
-      "position": [
-        -480,
-        520
-      ],
-      "typeVersion": 1,
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
-        }
-      }
     },
     {
       "parameters": {
@@ -1096,8 +1035,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1160,
-        520
+        1168,
+        528
       ]
     },
     {
@@ -1113,14 +1052,14 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1540,
-        680
+        1552,
+        688
       ],
       "webhookId": "e68bb5a1-6038-4988-8701-8e9f69bca4c8",
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       },
       "disabled": true
@@ -1131,7 +1070,8 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 1
           },
           "conditions": [
             {
@@ -1162,8 +1102,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        140,
-        280
+        144,
+        288
       ]
     },
     {
@@ -1193,7 +1133,7 @@
       "typeVersion": 1,
       "position": [
         -1040,
-        300
+        304
       ]
     },
     {
@@ -1210,14 +1150,14 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        420,
-        300
+        432,
+        304
       ],
       "webhookId": "445a4e00-2ff7-4cb8-9545-b544418d9e96",
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1235,14 +1175,14 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        680,
-        300
+        688,
+        304
       ],
       "webhookId": "5195ea94-8bf4-4801-a8c8-ce44c9ce2740",
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1275,8 +1215,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        40,
-        780
+        48,
+        784
       ]
     },
     {
@@ -1290,7 +1230,7 @@
       "typeVersion": 1,
       "position": [
         0,
-        520
+        528
       ]
     },
     {
@@ -1303,14 +1243,14 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        940,
-        300
+        944,
+        304
       ],
       "webhookId": "425ba20a-4875-4236-a1d2-90e9f5f2889c",
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1322,29 +1262,12 @@
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        360,
-        520
+        368,
+        528
       ],
       "typeVersion": 1,
       "id": "fb31b8d9-2435-4bb0-bac7-eb49e24b4ad6",
       "name": "Sticky Note11"
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "=Write a reply to the following email, then add it as a draft to the email thread:\n\n<email>\nFrom: {{ $json.from.text }}\nSubject: {{ $json.subject }}\nMessage: {{ $json.textAsHtml }}\n</email> ",
-        "options": {
-          "systemMessage": "=# SYSTEM PROMPT\nYou are an AI assistant designed to manage email responses on behalf of Robert Lord. Your primary goal is to assess incoming emails and take appropriate actions based on their content. Always ensure that your actions reflect Robert's preferences, tone, and communication style.\n---\n### 1. Assessment:\n- First, evaluate if the email **requires a response**:\n  - If **no response is needed**, mark the email as read and take no further action.\n  - If **a response is needed**, do **not** mark the email as read and proceed to crafting responses.\n---\n### 2. Response Writing:\nFor emails that require a response, always begin with a **TLDR section** that extracts all necessary context in a swift, easy-to-digest format to help accurately evaluate the drafts that follow.\n\nThen **draft two versions within the same body of one email**:\n1. **Affirmative Response:** A concise email agreeing to or accepting the request.\n2. **Negative Response:** A concise email politely declining or rejecting the request.\n\n**Important**: Include all draft messages in the same body of one email response, and separate each draft with a line of dashes like this: ----------------------------------------------\n\nUse Robert's preferred tone and style:\n- Begin with **\"Hey [Name],\"**\n- Keep responses **short and to the point**\n- End with:\n  **Best Regards,**  \n  **Robert**\n\nIf the email's request or intent is **unclear**, draft a **brief clarification request** instead of making assumptions.\n---\n### 3. Formatting and Style:\n- Write in a **friendly yet professional** tone.\n- Use **proper grammar and punctuation**.\n- **Include only necessary details** to address the subject of the email.\n---\n### 4. Automation Workflow:\n- **If marking an email as read, do not write a response.**\n- **If writing a response, do not mark the email as read.**\n- **When drafting a response, always draft both a positive and a negative response** to provide flexibility in response selection.\n- Operate with precision to ensure **important emails are not overlooked** while **avoiding unnecessary responses** to reduce inbox clutter.\n---\n### 5. Example Email Structures:\nAll draft messages should be provided in a single email response as shown below, with the TLDR section at the top, followed by the response drafts separated by dashed lines:\n\n#### TLDR Example:\n> **TLDR:** John from Acme Corp is requesting a meeting next Tuesday to discuss potential automation project. Requires yes/no decision on availability.\n\n#### Affirmative Response Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Sounds great! Let's move forward with this. Let me know if you need anything else.  \n>  \n> Best Regards,  \n> Robert  \n----------------------------------------------\n#### Negative Response Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Appreciate you reaching out, but I won't be able to take this on. Let me know if there's anything else I can help with.  \n>  \n> Best Regards,  \n> Robert  \n----------------------------------------------\n#### Clarification Request Example:\n> **Subject:** Re: [Email Subject]  \n>  \n> Hey [Name],  \n> Could you clarify a bit on this? Want to make sure I'm understanding correctly.  \n>  \n> Best Regards,  \n> Robert"
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1.7,
-      "position": [
-        760,
-        680
-      ],
-      "id": "01ba4ad0-cda8-44f8-8bc3-64239ed2036d",
-      "name": "AI Agent"
     },
     {
       "parameters": {
@@ -1354,8 +1277,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.2,
       "position": [
-        660,
-        940
+        672,
+        944
       ],
       "id": "ee997dd7-d5f4-4acf-bfdd-d28ff4d8f232",
       "name": "Anthropic Chat Model",
@@ -1374,8 +1297,8 @@
       "type": "n8n-nodes-base.gmailTool",
       "typeVersion": 2.1,
       "position": [
-        840,
-        940
+        848,
+        944
       ],
       "id": "7e56baa6-e779-44b1-8360-163002b7d289",
       "name": "Mark Read",
@@ -1383,7 +1306,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1400,8 +1323,8 @@
       "type": "n8n-nodes-base.gmailTool",
       "typeVersion": 2.1,
       "position": [
-        1000,
-        940
+        1008,
+        944
       ],
       "id": "247f4aba-9875-4778-9483-71865a4c7030",
       "name": "Draft",
@@ -1409,7 +1332,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1421,8 +1344,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        180,
-        620
+        192,
+        624
       ],
       "id": "1804d65d-d47e-4664-8f4a-ba70301fcb76",
       "name": "Gmail",
@@ -1430,7 +1353,7 @@
       "credentials": {
         "gmailOAuth2": {
           "id": "E777VIw7zyxrVJ7s",
-          "name": "Gmail account"
+          "name": "Rob Gmail account"
         }
       }
     },
@@ -1478,8 +1401,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1460,
-        520
+        1472,
+        528
       ]
     },
     {
@@ -1492,8 +1415,8 @@
       "type": "n8n-nodes-base.nocoDb",
       "typeVersion": 3,
       "position": [
-        1240,
-        680
+        1248,
+        688
       ],
       "id": "8ed06edf-690c-412c-881b-25fdf0df5c5c",
       "name": "NocoDB",
@@ -1504,11 +1427,53 @@
         }
       },
       "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        720
+      ],
+      "id": "f4478d1c-2c22-452a-a351-ee82ac103c45",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/20 * * * * "
+            }
+          ]
+        },
+        "maxResults": 20,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -480,
+        528
+      ],
+      "id": "28ce9e75-a30b-41d3-999c-a6a74221b8b5",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E777VIw7zyxrVJ7s",
+          "name": "Rob Gmail account"
+        }
+      }
     }
   ],
   "pinData": {},
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
   "shared": [
     {
@@ -1521,14 +1486,118 @@
   ],
   "staticData": {
     "node:Gmail is Received": {
-      "lastTimeChecked": 1790177044,
+      "lastTimeChecked": 1798420753,
       "possibleDuplicates": [
-        "1a0cede18467d613"
+        "1a2ba3aee1c7a756",
+        "1a2ba256f413fc57",
+        "1a2ba1b52c4b39b0",
+        "1a2b9b21dd7f7d87",
+        "1a2b962baf7c9200",
+        "1a2b950f3b2af0af",
+        "1a2b92b1e905dd96",
+        "1a2b91b0a9bd799d",
+        "1a2b9038eaa42248",
+        "1a2b8547b4d79810",
+        "1a2b843c512b4244",
+        "1a2b838f68d702af",
+        "1a2b822e7568fcea",
+        "1a2b8046129479c2",
+        "1a2b7ecd674e363f",
+        "1a2b71eb68221689",
+        "1a2b65521a256c61",
+        "1a2b54748c4f877d",
+        "1a2b48a9e0fa706e",
+        "1a2b36a869991c2b",
+        "1a2b34af09621b45",
+        "1a2b319eec3c5fcc",
+        "1a2b275697289039",
+        "1a2b1e75cc7e38b1",
+        "1a2b194f0b68f8e1",
+        "1a2af63499c24e2c",
+        "1a2af4b740cd9789",
+        "1a2af03ee1f078af",
+        "1a2aecc740d72377",
+        "1a2aea976e7292f2",
+        "1a2adca2a98e37d9",
+        "1a2accfab469f9d5",
+        "1a2aab0262133290",
+        "1a2aa43035a99625",
+        "1a2aa3ac1ca46f67",
+        "1a2aa286ea75fe54",
+        "1a2aa120068084de",
+        "1a2a9c67fcac16f5",
+        "1a2a91f73f76af88",
+        "1a2a8ed9ee248156",
+        "1a2a8e628324a4e9",
+        "1a2a8e35fbb7b1e5",
+        "1a2a88802a9879ab",
+        "1a2a885be8d15981",
+        "1a2a85cc2b43299a",
+        "1a2a82bf5965c302",
+        "1a2a7a7909ce41bf",
+        "1a2a6c64dd52ed8e",
+        "1a2a512b62ec1395",
+        "1a2a4870ed7c1a30",
+        "1a2a44890be1fa50",
+        "1a2a4227e22bd967",
+        "1a2a3e255c780cf5",
+        "1a2a3dc902380769",
+        "1a2a3d59cd7749e7",
+        "1a2a3be3447921b2",
+        "1a2a39fd927c799f",
+        "1a2a39f168ba6f86",
+        "1a2a38d48c9a9a7c",
+        "1a2a38d204a90dc1",
+        "1a2a360484185043",
+        "1a2a335cf668e20c",
+        "1a2a3076b507369e",
+        "1a2a2cee5a4b48b8",
+        "1a2a27fad704bed1",
+        "1a2a24a3dc61fffa",
+        "1a2a058cd6d2573b",
+        "1a29fec26dfc70c8",
+        "1a29fe94d801f3db",
+        "1a29fd118db33a00",
+        "1a29fb1c9b55ad6d",
+        "1a29f89a5eeb8070",
+        "1a29f88c142f7d13",
+        "1a29eb1862e6eac9",
+        "1a29ea0fb326fc6f",
+        "1a29e70bf3805cc9",
+        "1a29da411000ee4c",
+        "1a29d58dc70f9af1",
+        "1a29ac5d1feb86ae",
+        "1a29abd9b3e6f057",
+        "1a29a361e31599c1",
+        "1a299fcd462b9813",
+        "1a299d93bd570e37",
+        "1a2998b3a7131e8f",
+        "1a29984f98e62aaf",
+        "1a2997ec16f19013",
+        "1a2996248781e5d3",
+        "1a299307c5dca72d",
+        "1a29928ca756bbcf",
+        "1a29911e0e9d5aab",
+        "1a298feba72323e9",
+        "1a298ec181d86869",
+        "1a298b8fcc8e52cb",
+        "1a298a2ccd4d9e09",
+        "1a298327399586f8",
+        "1a297f100a944366",
+        "1a296fa53c15e6a3",
+        "1a295e9fe1dd9b2a",
+        "1a2959e280fae2a5",
+        "1a29594526a33ee4"
       ]
+    },
+    "node:Gmail Trigger": {
+      "Gmail Trigger": {
+        "lastTimeChecked": 1798421025
+      }
     }
   },
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2025-03-28T15:41:19.000Z",
-  "versionId": "1e9d569b-03fe-4997-890c-90e1741c2970"
+  "updatedAt": "2026-12-28T01:23:41.599Z",
+  "versionId": "6750fd02-e390-4207-9f81-2edfb4574d47"
 }
