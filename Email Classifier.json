@@ -1,38 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "7ce3bee1-587e-40bc-b27a-08742485c884",
+    "versionId": "9a763f04-d131-41cd-aac1-46c8a523090c",
     "workflowId": "9ut98JMBUC4jo9xG",
     "nodes": [
-      {
-        "parameters": {
-          "pollTimes": {
-            "item": [
-              {
-                "mode": "everyMinute"
-              }
-            ]
-          },
-          "filters": {
-            "q": "has:nouserlabels",
-            "readStatus": "unread"
-          }
-        },
-        "id": "5c896472-5d28-4fbf-89e4-2dc172e01b39",
-        "name": "Gmail Trigger",
-        "type": "n8n-nodes-base.gmailTrigger",
-        "position": [
-          -64,
-          1248
-        ],
-        "typeVersion": 1.3,
-        "credentials": {
-          "gmailOAuth2": {
-            "id": "dTWlxhrf3w3AVUZO",
-            "name": "Ron Gmail"
-          }
-        }
-      },
       {
         "parameters": {
           "inputText": "=subject: {{ $json.Subject }}\nfrom: {{ $json.From }}\nsnippet: {{ $json.snippet }}",
@@ -94,8 +65,8 @@
         "name": "Text Classifier",
         "type": "@n8n/n8n-nodes-langchain.textClassifier",
         "position": [
-          576,
-          992
+          384,
+          1440
         ],
         "typeVersion": 1.1
       },
@@ -112,8 +83,8 @@
         "name": "OpenAI Chat Model",
         "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
         "position": [
-          848,
-          1520
+          464,
+          2000
         ],
         "typeVersion": 1.2,
         "credentials": {
@@ -138,8 +109,8 @@
         "name": "VIP",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          160
+          736,
+          384
         ],
         "webhookId": "f69cb642-4f22-4d3a-8107-af33f3760576",
         "typeVersion": 2.1,
@@ -163,8 +134,8 @@
         "name": "Sales/Cold",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          1632
+          736,
+          1920
         ],
         "webhookId": "0a6b8d61-f922-4462-b8b3-26bb6d6aec27",
         "typeVersion": 2.1,
@@ -189,8 +160,8 @@
         "name": "Meetings",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          512
+          736,
+          768
         ],
         "webhookId": "f69cb642-4f22-4d3a-8107-af33f3760576",
         "typeVersion": 2.1,
@@ -214,8 +185,8 @@
         "name": "Action/Today",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          320
+          736,
+          576
         ],
         "typeVersion": 2.1,
         "webhookId": "fcdbcd70-e168-4b94-a786-3a679d37ea43",
@@ -239,8 +210,8 @@
         "name": "Finance/Receipts",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          688
+          736,
+          960
         ],
         "typeVersion": 2.1,
         "webhookId": "87767d90-72d8-42fb-99b5-685f340e49cf",
@@ -264,8 +235,8 @@
         "name": "Finance/Invoices",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          880
+          736,
+          1152
         ],
         "typeVersion": 2.1,
         "webhookId": "f337030b-fb3d-4c31-bee9-effd63fecf0a",
@@ -289,8 +260,8 @@
         "name": "Logistics/Shipping",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          1072
+          736,
+          1344
         ],
         "typeVersion": 2.1,
         "webhookId": "af48b63b-29fc-4e0d-8c83-555c3d268f6e",
@@ -314,8 +285,8 @@
         "name": "Travel/Reservations",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          1264
+          736,
+          1536
         ],
         "typeVersion": 2.1,
         "webhookId": "018f1865-7d2d-45e5-bed6-c04cc696d20e",
@@ -339,8 +310,8 @@
         "name": "Newsletters",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          1456
+          736,
+          1728
         ],
         "typeVersion": 2.1,
         "webhookId": "4bb16f41-9398-4fc0-8178-5dc0e423e74b",
@@ -365,8 +336,8 @@
         "name": "Security/Accounts",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          1824
+          736,
+          2112
         ],
         "typeVersion": 2.1,
         "webhookId": "db9c3bef-fb57-40e1-8285-82c405a94efe",
@@ -390,8 +361,8 @@
         "name": "Personal/Family",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          2016
+          736,
+          2304
         ],
         "typeVersion": 2.1,
         "webhookId": "fb39e9e4-fb87-4161-bee7-0ce1f0a0cedd",
@@ -410,8 +381,8 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          2096,
-          1072
+          960,
+          1536
         ],
         "id": "fac75c84-8bf3-4d05-9276-c4fd3cc12bff",
         "name": "Mark a message as read",
@@ -436,8 +407,8 @@
         "type": "n8n-nodes-base.gmail",
         "typeVersion": 2.1,
         "position": [
-          352,
-          1152
+          160,
+          1440
         ],
         "id": "b1522d36-8c03-4fbf-bddf-ebe980cf5d5d",
         "name": "Get many messages",
@@ -448,27 +419,6 @@
             "name": "Ron Gmail"
           }
         }
-      },
-      {
-        "parameters": {
-          "rule": {
-            "interval": [
-              {
-                "field": "minutes",
-                "minutesInterval": 4
-              }
-            ]
-          }
-        },
-        "type": "n8n-nodes-base.scheduleTrigger",
-        "typeVersion": 1.2,
-        "position": [
-          -48,
-          1040
-        ],
-        "id": "03e0747e-63ff-4b66-b7b1-6e7984350b3f",
-        "name": "Schedule Trigger",
-        "disabled": true
       },
       {
         "parameters": {
@@ -483,8 +433,8 @@
         "name": "Manual",
         "type": "n8n-nodes-base.gmail",
         "position": [
-          1536,
-          2208
+          736,
+          2496
         ],
         "typeVersion": 2.1,
         "webhookId": "fb39e9e4-fb87-4161-bee7-0ce1f0a0cedd",
@@ -494,20 +444,36 @@
             "name": "Ron Gmail"
           }
         }
+      },
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "custom",
+                "cronExpression": "*/20 * * * * "
+              }
+            ]
+          },
+          "filters": {}
+        },
+        "type": "n8n-nodes-base.gmailTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          -64,
+          1440
+        ],
+        "id": "a5eceb07-3a15-4d73-b0fe-47a5821df2a6",
+        "name": "Gmail Trigger",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "dTWlxhrf3w3AVUZO",
+            "name": "Ron Gmail"
+          }
+        }
       }
     ],
     "connections": {
-      "Gmail Trigger": {
-        "main": [
-          [
-            {
-              "node": "Get many messages",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
       "Text Classifier": {
         "main": [
           [
@@ -667,33 +633,28 @@
           ]
         ]
       },
-      "Schedule Trigger": {
+      "Gmail Trigger": {
         "main": [
-          []
+          [
+            {
+              "node": "Get many messages",
+              "type": "main",
+              "index": 0
+            }
+          ]
         ]
       }
     },
     "nodeGroups": [],
     "authors": "Robert Lord",
-    "name": "Version 7ce3bee1",
+    "name": "Version 9a763f04",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-10-22T02:16:55.285Z",
-    "updatedAt": "2026-10-22T02:16:58.000Z"
+    "createdAt": "2026-12-28T01:22:48.620Z",
+    "updatedAt": "2026-12-28T01:22:52.000Z"
   },
-  "activeVersionId": "7ce3bee1-587e-40bc-b27a-08742485c884",
+  "activeVersionId": "9a763f04-d131-41cd-aac1-46c8a523090c",
   "connections": {
-    "Gmail Trigger": {
-      "main": [
-        [
-          {
-            "node": "Get many messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Text Classifier": {
       "main": [
         [
@@ -853,9 +814,15 @@
         ]
       ]
     },
-    "Schedule Trigger": {
+    "Gmail Trigger": {
       "main": [
-        []
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -868,35 +835,6 @@
   "name": "Email Classifier",
   "nodeGroups": [],
   "nodes": [
-    {
-      "parameters": {
-        "pollTimes": {
-          "item": [
-            {
-              "mode": "everyMinute"
-            }
-          ]
-        },
-        "filters": {
-          "q": "has:nouserlabels",
-          "readStatus": "unread"
-        }
-      },
-      "id": "5c896472-5d28-4fbf-89e4-2dc172e01b39",
-      "name": "Gmail Trigger",
-      "type": "n8n-nodes-base.gmailTrigger",
-      "position": [
-        -64,
-        1440
-      ],
-      "typeVersion": 1.3,
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "dTWlxhrf3w3AVUZO",
-          "name": "Ron Gmail"
-        }
-      }
-    },
     {
       "parameters": {
         "inputText": "=subject: {{ $json.Subject }}\nfrom: {{ $json.From }}\nsnippet: {{ $json.snippet }}",
@@ -976,8 +914,8 @@
       "name": "OpenAI Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "position": [
-        456,
-        1992
+        464,
+        2000
       ],
       "typeVersion": 1.2,
       "credentials": {
@@ -1315,27 +1253,6 @@
     },
     {
       "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "minutes",
-              "minutesInterval": 4
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        -80,
-        1232
-      ],
-      "id": "03e0747e-63ff-4b66-b7b1-6e7984350b3f",
-      "name": "Schedule Trigger",
-      "disabled": true
-    },
-    {
-      "parameters": {
         "resource": "thread",
         "operation": "addLabels",
         "threadId": "={{ $json.threadId }}",
@@ -1352,6 +1269,33 @@
       ],
       "typeVersion": 2.1,
       "webhookId": "fb39e9e4-fb87-4161-bee7-0ce1f0a0cedd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dTWlxhrf3w3AVUZO",
+          "name": "Ron Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/20 * * * * "
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        1440
+      ],
+      "id": "a5eceb07-3a15-4d73-b0fe-47a5821df2a6",
+      "name": "Gmail Trigger",
       "credentials": {
         "gmailOAuth2": {
           "id": "dTWlxhrf3w3AVUZO",
@@ -1377,11 +1321,12 @@
   "staticData": {
     "node:Gmail Trigger": {
       "Gmail Trigger": {
-        "lastTimeChecked": 1798413473,
+        "lastTimeChecked": 1798422343,
         "possibleDuplicates": [
-          "1a2b9cbd957dfbb6",
-          "1a2b9271076703af"
-        ]
+          "1a2ba53378a3de11"
+        ],
+        "pendingMessageIds": [],
+        "noProgressTicks": 0
       }
     },
     "node:Schedule Trigger": {
@@ -1395,6 +1340,6 @@
   },
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-10-26T15:53:56.858Z",
-  "versionId": "517403b0-a4e9-4484-b96b-cee83ceb3942"
+  "updatedAt": "2026-12-28T01:22:48.618Z",
+  "versionId": "9a763f04-d131-41cd-aac1-46c8a523090c"
 }
